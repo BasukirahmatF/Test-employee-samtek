@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Analytics Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📹 Video Analytics Dashboard</h1>
+      <div class="status" id="status">
+        <span class="dot offline"></span> Disconnected
+      </div>
+    </header>
+
+    <main>
+      <div class="video-section">
+        <div class="video-container">
+          <div id="videoDisplay" class="video-display">
+            <iframe 
+              id="videoFrame" 
+              src="https://www.youtube.com/embed/EO_1LWqsCNE?autoplay=1&mute=1&controls=1" 
+              frameborder="0" 
+              allowfullscreen
+              allow="autoplay; encrypted-media"
+              style="width: 100%; height: 500px; border-radius: 8px;"
+            ></iframe>
+            <div class="video-overlay-text">
+              📹 Live Video Analytics
+            </div>
+          </div>
+          <canvas id="overlay" width="1000" height="500"></canvas>
+          <div class="video-controls">
+            <button id="startBtn" class="btn btn-success">Start Analytics</button>
+            <button id="stopBtn" class="btn btn-danger" disabled>Stop Analytics</button>
+          </div>
+        </div>
+
+        <div class="analytics-panel">
+          <h2>Real-Time Analytics</h2>
+          
+          <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <div class="stat-content">
+              <div class="stat-label">People Count</div>
+              <div class="stat-value" id="peopleCount">0</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">🚶</div>
+            <div class="stat-content">
+              <div class="stat-label">Line Crossings</div>
+              <div class="stat-value" id="crossingCount">0</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">🔔</div>
+            <div class="stat-content">
+              <div class="stat-label">Notifications</div>
+              <button id="enableNotifications" class="btn btn-sm">Enable</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="events-section">
+        <h2>Recent Events</h2>
+        <div id="eventsList" class="events-list">
+          <div class="no-events">No events yet</div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-messaging-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
